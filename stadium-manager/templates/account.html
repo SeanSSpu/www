@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Личный кабинет</h1>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/shop">Магазин</a>
+        <a href="/logout">Выйти</a>
+    </nav>
+</header>
+<main>
+    <div class="card">
+        <h2>Пользователь: <?= safe($user['username']) ?></h2>
+        <p>ID: <?= safe($user['id']) ?></p>
+    </div>
+
+    <section>
+        <h2>Покупки</h2>
+        <?php if (!empty($purchases)): ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($purchases as $item): ?>
+                    <tr>
+                        <td><?= safe($item['name']) ?></td>
+                        <td><?= safe($item['price']) ?> ₽</td>
+                        <td><?= safe($item['quantity']) ?></td>
+                        <td><?= safe($item['purchased_at']) ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php else: ?>
+            <p>Покупок пока нет.</p>
+        <?php endif; ?>
+    </section>
+</main>
+</body>
+</html>

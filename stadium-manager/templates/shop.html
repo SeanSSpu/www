@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин сувениров</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Магазин сувениров</h1>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/shop">Магазин</a>
+        <a href="/account">Аккаунт</a>
+        <a href="/login">Вход</a>
+    </nav>
+</header>
+<main>
+    <section class="shop-grid">
+        <?php if (!empty($souvenirs)): ?>
+            <?php foreach ($souvenirs as $item): ?>
+                <article class="card">
+                    <h2><?= safe($item['name']) ?></h2>
+                    <p><?= safe($item['description']) ?></p>
+                    <p class="price"><?= safe($item['price']) ?> ₽</p>
+                    <form method="POST" action="/buy/<?= urlencode((string)$item['id']) ?>">
+                        <button type="submit">Купить</button>
+                    </form>
+                </article>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>Товары отсутствуют.</p>
+        <?php endif; ?>
+    </section>
+</main>
+</body>
+</html>

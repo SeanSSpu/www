@@ -1,0 +1,345 @@
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #070707;
+    color: #f4f4f4;
+}
+
+header {
+    background: linear-gradient(135deg, #0d230f, #10181c);
+    padding: 24px 30px;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.04);
+}
+
+.header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #b8c3ab;
+}
+
+nav a {
+    color: #dfe6d0;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+.page-content {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 30px 60px;
+    display: grid;
+    gap: 24px;
+}
+
+.hero,
+.page-intro,
+.card,
+.filters-panel,
+.details-panel,
+.summary-panel,
+.cards-panel,
+.create-form,
+.tabs {
+    background: #121212;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px;
+}
+
+.card {
+    padding: 24px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 220px;
+}
+
+.hero h2,
+.page-intro h2,
+.page-header h2 {
+    margin: 0 0 12px;
+    font-size: 2.1rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #8cff7e;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+}
+
+.hero-actions,
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.quick-links a,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: #00c853;
+    color: #0f0f0f;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.button-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #f4f4f4;
+}
+
+.stats-grid,
+.overview-grid,
+.arena-list,
+.tournament-list,
+.match-list {
+    display: grid;
+    gap: 20px;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-card {
+    text-align: left;
+}
+
+.stat-card span {
+    display: block;
+    color: #9eb78c;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    font-size: 2.5rem;
+    display: block;
+}
+
+.overview-grid {
+    grid-template-columns: 1.5fr 1fr;
+}
+
+.overview-card h3,
+.summary-panel h2,
+.cards-panel h2,
+.filters-panel h2,
+.details-panel h2 {
+    margin-top: 0;
+}
+
+.overview-card ul,
+.cards-panel ul,
+.summary-panel .stat-list,
+.tournament-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.overview-card li,
+.cards-panel li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.small-card {
+    margin-top: 16px;
+    padding: 18px;
+    text-align: left;
+}
+
+.small-card span {
+    display: block;
+    color: #9eb78c;
+    margin-bottom: 8px;
+}
+
+.small-card strong {
+    font-size: 1.8rem;
+}
+
+.page-grid {
+    display: grid;
+    grid-template-columns: 280px 1.5fr 320px;
+    gap: 24px;
+}
+
+.filters-panel,
+.summary-panel,
+.cards-panel,
+.details-panel {
+    padding: 24px;
+}
+
+.filters-panel label,
+.create-form label,
+.cards-panel label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+.filters-panel select,
+.filters-panel input,
+.create-form input,
+.create-form select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    background: #0e0e0e;
+    color: #f4f4f4;
+}
+
+.arena-card,
+.tournament-card,
+.match-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.arena-card:hover,
+.tournament-card:hover,
+.match-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0,200,83,0.2);
+}
+
+.arena-card-top,
+.tournament-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.arena-card-top h3,
+.tournament-card-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.arena-card-top p,
+.tournament-card p,
+.stats-block div span {
+    color: #9eb78c;
+}
+
+.arena-details-row,
+.tournament-card p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.summary-panel .stat-list {
+    display: grid;
+    gap: 18px;
+}
+
+.status-chip,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.status-chip.available,
+.status-badge.available {
+    background: #183d1b;
+    color: #8cff7e;
+}
+
+.status-chip.busy,
+.status-badge.busy {
+    background: #3b1d1d;
+    color: #ff8a65;
+}
+
+.arena-photo {
+    height: 180px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #111 0%, #192c18 100%);
+    margin-bottom: 18px;
+}
+
+.schedule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.schedule-list li {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.create-form {
+    padding: 28px;
+}
+
+@media (max-width: 1100px) {
+    .page-grid,
+    .overview-grid,
+    .stats-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 18px 16px;
+    }
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav a {
+        margin: 8px 12px 0 0;
+    }
+}
