@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арены — Stadium Manager</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>Арены</h1>
+            <p class="subtitle">Выбирай и управляй аренами, отслеживай свободные площадки и быстро находи нужные параметры.</p>
+        </div>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/tournaments">Турниры</a>
+            <a href="/matches">Матчи</a>
+        </nav>
+    </div>
+</header>
+<main class="page-content">
+    <section class="page-intro card">
+        <div>
+            <h2>Омские арены и зоны аренды</h2>
+            <p>Выбирай площадки для соревнований, концертов и тренировок в Омске. Бронируй зоны арен прямо сейчас.</p>
+        </div>
+        <div class="stats-block">
+            <div class="small-card card">
+                <span>Всего объектов</span>
+                <strong><?= safe($total_arena_count) ?></strong>
+            </div>
+            <div class="small-card card">
+                <span>Свободных зон</span>
+                <strong><?= safe($free_arena_count) ?></strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="page-grid">
+        <aside class="filters-panel card">
+            <h2>Фильтры</h2>
+            <form method="get" action="/arenas">
+                <label>
+                    Вид спорта
+                    <select name="sport">
+                        <option value="all" <?= $sport_filter === 'all' ? 'selected' : '' ?>>Все</option>
+                        <option value="Свободный" <?= $sport_filter === 'Свободный' ? 'selected' : '' ?>>Свободный</option>
+                        <option value="Футбол" <?= $sport_filter === 'Футбол' ? 'selected' : '' ?>>Футбол</option>
+                        <option value="Баскетбол" <?= $sport_filter === 'Баскетбол' ? 'selected' : '' ?>>Баскетбол</option>
+                        <option value="Хоккей" <?= $sport_filter === 'Хоккей' ? 'selected' : '' ?>>Хоккей</option>
+                        <option value="Теннис" <?= $sport_filter === 'Теннис' ? 'selected' : '' ?>>Теннис</option>
+                        <option value="Волейбол" <?= $sport_filter === 'Волейбол' ? 'selected' : '' ?>>Волейбол</option>
+                        <option value="Легкая атлетика" <?= $sport_filter === 'Легкая атлетика' ? 'selected' : '' ?>>Легкая атлетика</option>
+                        <option value="Концерт" <?= $sport_filter === 'Концерт' ? 'selected' : '' ?>>Концерт</option>
+                        <option value="Выставка" <?= $sport_filter === 'Выставка' ? 'selected' : '' ?>>Выставка</option>
+                        <option value="Конференция" <?= $sport_filter === 'Конференция' ? 'selected' : '' ?>>Конференция</option>
+                    </select>
+                </label>
+                <label>
+                    Доступность
+                    <select name="status">
+                        <option value="all" <?= $status_filter === 'all' ? 'selected' : '' ?>>Все</option>
+                        <option value="Свободна" <?= $status_filter === 'Свободна' ? 'selected' : '' ?>>Свободна</option>
+                        <option value="Занята" <?= $status_filter === 'Занята' ? 'selected' : '' ?>>Занята</option>
+                    </select>
+                </label>
+                <label>
+                    Вместимость
+                    <select name="capacity">
+                        <option value="all" <?= $capacity_filter === 'all' ? 'selected' : '' ?>>Все</option>
+                        <option value="large" <?= $capacity_filter === 'large' ? 'selected' : '' ?>>Больше 4000</option>
+                        <option value="medium" <?= $capacity_filter === 'medium' ? 'selected' : '' ?>>2000–4000</option>
+                        <option value="small" <?= $capacity_filter === 'small' ? 'selected' : '' ?>>До 2000</option>
+                    </select>
+                </label>
+                <button type="submit" class="button">Показать</button>
+            </form>
+            <div class="legend">
+                <h3>Статусы</h3>
+                <div class="legend-row"><span class="status-badge available"></span> Свободна</div>
+                <div class="legend-row"><span class="status-badge busy"></span> Занята</div>
+            </div>
+        </aside>
+
+        <section class="arena-list">
+            <?php foreach ($arenas as $arena): ?>
+                <a href="/arena/<?= urlencode((string)$arena['id']) ?>" class="arena-card card">
+                    <div class="arena-photo-card">
+                        <img src="<?= safe($arena['image_path'] ?: '/static/img/arena-default.svg') ?>" alt="Изображение арены <?= safe($arena['name']) ?>">
+                    </div>
+                    <div class="arena-card-top">
+                        <div>
+                            <h3><?= safe($arena['name']) ?></h3>
+                            <p><?= safe($arena['sport_type']) ?></p>
+                        </div>
+                        <span class="status-chip <?= ($arena['status'] ?? '') === 'Занята' ? 'busy' : 'available' ?>"><?= safe($arena['status']) ?></span>
+                    </div>
+                    <div class="arena-details-row">
+                        <span>Покрытие:</span> <strong><?= safe($arena['surface']) ?></strong>
+                    </div>
+                    <div class="arena-details-row">
+                        <span>Вместимость:</span> <strong><?= safe($arena['capacity']) ?></strong>
+                    </div>
+                    <div class="arena-details-row">
+                        <span>Аренда:</span> <strong><?= safe($arena['price']) ?> ₽</strong>
+                    </div>
+                    <div class="arena-details-row">
+                        <span>Адрес:</span> <strong><?= safe($arena['address'] ?: 'Не указан') ?></strong>
+                    </div>
+                    <div class="arena-details-row">
+                        <span>Город:</span> <strong><?= safe($arena['city'] ?: 'Омск') ?></strong>
+                    </div>
+                </a>
+            <?php endforeach; ?>
+        </section>
+
+        <aside class="details-panel card">
+            <h2>Детали арены</h2>
+            <?php if (!empty($selected_arena)): ?>
+                <div class="arena-details">
+                    <div class="arena-photo">
+                        <img src="<?= safe($selected_arena['image_path'] ?: '/static/img/arena-default.svg') ?>" alt="Изображение арены <?= safe($selected_arena['name']) ?>">
+                    </div>
+                    <h3><?= safe($selected_arena['name']) ?></h3>
+                    <p><strong>Вид спорта:</strong> <?= safe($selected_arena['sport_type']) ?></p>
+                    <p><strong>Покрытие:</strong> <?= safe($selected_arena['surface']) ?></p>
+                    <p><strong>Мест:</strong> <?= safe($selected_arena['capacity']) ?></p>
+                    <p><strong>Стоимость:</strong> <?= safe($selected_arena['price']) ?> ₽</p>
+                    <p><strong>Адрес:</strong> <?= safe($selected_arena['address'] ?: 'Не указан') ?></p>
+                    <p><strong>Город:</strong> <?= safe($selected_arena['city'] ?: 'Омск') ?></p>
+                    <p><strong>Сектор:</strong> <?= safe($selected_arena['sector'] ?: 'Не выбран') ?></p>
+                    <p><strong>Статус:</strong> <span class="status-badge <?= ($selected_arena['status'] ?? '') === 'Занята' ? 'busy' : 'available' ?>"><?= ($selected_arena['status'] ?? '') === 'Занята' ? 'Занята до ' . (new DateTime($selected_arena['rental_end_date']))->format('d.m.Y') : safe($selected_arena['status']) ?></span></p>
+                    <p><strong>Арендатор:</strong> <?= empty($selected_arena['renter_name']) ? 'Нет' : safe($selected_arena['renter_name']) ?></p>
+                </div>
+                <?php if (!empty($current_user) && $selected_arena['status'] === 'Свободна'): ?>
+                    <form method="post" action="/rent_arena/<?= urlencode((string)$selected_arena['id']) ?>">
+                        <label>
+                            Сектор аренды
+                            <input type="text" name="sector" required placeholder="Пример: A, B, VIP, Центральный">
+                        </label>
+                        <button type="submit" class="button">Арендовать сектор</button>
+                    </form>
+                <?php elseif (!empty($current_user) && $selected_arena['status'] === 'Занята' && (int)$selected_arena['renter_id'] === (int)$current_user['id']): ?>
+                    <form method="post" action="/release_arena/<?= urlencode((string)$selected_arena['id']) ?>">
+                        <button type="submit" class="button button-secondary">Освободить арену</button>
+                    </form>
+                <?php endif; ?>
+                <form method="post" action="/update_arena/<?= urlencode((string)$selected_arena['id']) ?>" class="edit-form" enctype="multipart/form-data">
+                    <h3>Редактировать арену</h3>
+                    <label>
+                        Название
+                        <input type="text" name="name" value="<?= safe($selected_arena['name']) ?>" required>
+                    </label>
+                    <label>
+                        Покрытие
+                        <input type="text" name="surface" value="<?= safe($selected_arena['surface']) ?>">
+                    </label>
+                    <label>
+                        Вместимость
+                        <input type="number" name="capacity" value="<?= safe($selected_arena['capacity']) ?>" min="0">
+                    </label>
+                    <label>
+                        Стоимость аренды
+                        <input type="number" name="price" value="<?= safe($selected_arena['price']) ?>" min="0">
+                    </label>
+                    <label>
+                        Изображение (URL или путь)
+                        <input type="text" name="image_path" value="<?= safe($selected_arena['image_path'] ?? '/static/img/arena-default.svg') ?>">
+                    </label>
+                    <label>
+                        Либо загружайте изображение с устройства
+                        <input type="file" name="image_file" accept="image/*">
+                    </label>
+                    <label>
+                        Статус
+                        <select name="status">
+                            <option value="Свободна" <?= $selected_arena['status'] === 'Свободна' ? 'selected' : '' ?>>Свободна</option>
+                            <option value="Занята" <?= $selected_arena['status'] === 'Занята' ? 'selected' : '' ?>>Занята</option>
+                        </select>
+                    </label>
+                    <label>
+                        Вид спорта
+                        <input type="text" name="sport_type" value="<?= safe($selected_arena['sport_type']) ?>">
+                    </label>
+                    <label>
+                        Адрес
+                        <input type="text" name="address" value="<?= safe($selected_arena['address'] ?? '') ?>" placeholder="Например: ул. Ленина, 10, Омск">
+                    </label>
+                    <label>
+                        Город
+                        <input type="text" name="city" value="<?= safe($selected_arena['city'] ?? 'Омск') ?>" placeholder="Омск">
+                    </label>
+                    <button type="submit">Сохранить арену</button>
+                </form>
+                <form method="post" action="/delete_arena/<?= urlencode((string)$selected_arena['id']) ?>" onsubmit="return confirm('Удалить арену?');">
+                    <button type="submit" class="danger">Удалить арену</button>
+                </form>
+            <?php else: ?>
+                <p>Выберите арену из списка, чтобы увидеть подробные параметры и загрузку.</p>
+            <?php endif; ?>
+        </aside>
+    </div>
+
+    <section class="card create-form">
+        <div class="preset-header-row">
+            <div>
+                <h2>Добавить новую зону аренды</h2>
+                <p class="subtitle-small">Используйте готовые пресеты для Омска или заполните данные вручную.</p>
+            </div>
+            <div class="preset-pills" aria-label="Готовые пресеты арен">
+                <button type="button" class="preset-pill" data-preset="football">Футбольный сектор</button>
+                <button type="button" class="preset-pill" data-preset="hockey">Ледовый сектор</button>
+                <button type="button" class="preset-pill" data-preset="concert">Концертная зона</button>
+                <button type="button" class="preset-pill" data-preset="athletics">Атлетический сектор</button>
+                <button type="button" class="preset-pill" data-preset="zone">Центр аренды</button>
+            </div>
+        </div>
+        <form method="post" action="/create_arena" enctype="multipart/form-data" id="arena-create-form">
+            <label>
+                Название
+                <input type="text" name="name" required>
+            </label>
+            <label>
+                Покрытие
+                <input type="text" name="surface" value="Газон">
+            </label>
+            <label>
+                Вместимость
+                <input type="number" name="capacity" value="2000" min="0">
+            </label>
+            <label>
+                Стоимость аренды
+                <input type="number" name="price" value="0" min="0">
+            </label>
+            <label>
+                Статус
+                <select name="status">
+                    <option value="Свободна">Свободна</option>
+                    <option value="Занята">Занята</option>
+                </select>
+            </label>
+            <label>
+                Вид спорта
+                <select name="sport_type">
+                    <option value="Футбол">Футбол</option>
+                    <option value="Баскетбол">Баскетбол</option>
+                    <option value="Хоккей">Хоккей</option>
+                </select>
+            </label>
+            <label>
+                Адрес
+                <input type="text" name="address" placeholder="Например: ул. Ленина, 10, Омск">
+            </label>
+            <label>
+                Город
+                <input type="text" name="city" value="Омск" readonly>
+            </label>
+            <label>
+                Загружайте изображение с устройства
+                <input type="file" name="image_file" accept="image/*" required>
+            </label>
+            <button type="submit" class="button">Создать арену</button>
+        </form>
+    </section>
+</main>
+<script>
+    const presets = {
+            football: {
+                name: 'Омская футбольная арена',
+                surface: 'Газон',
+                capacity: 12000,
+                price: 55000,
+                sport_type: 'Футбол',
+                address: 'ул. Маршала Жукова, 1, Омск',
+                city: 'Омск'
+            },
+            hockey: {
+                name: 'Ледовый дворец Омск',
+                surface: 'Искусственное покрытие',
+                capacity: 5400,
+                price: 42000,
+                sport_type: 'Хоккей',
+                address: 'ул. Перелета, 5, Омск',
+                city: 'Омск'
+            },
+            concert: {
+                name: 'Концертная зона Омск',
+                surface: 'Пол',
+                capacity: 8000,
+                price: 78000,
+                sport_type: 'Концерт',
+                address: 'пр. Карла Маркса, 20, Омск',
+                city: 'Омск'
+            },
+            athletics: {
+                name: 'Атлетический комплекс Олимп',
+                surface: 'Тартан',
+                capacity: 3000,
+                price: 26000,
+                sport_type: 'Легкая атлетика',
+                address: 'ул. Конева, 55, Омск',
+                city: 'Омск'
+            },
+            zone: {
+                name: 'Центр аренды Омск',
+                surface: 'Полиуретан',
+                capacity: 5000,
+                price: 34000,
+                sport_type: 'Легкая атлетика',
+                address: 'ул. Ленина, 10, Омск',
+                city: 'Омск'
+            }
+        };
+
+    const form = document.getElementById('arena-create-form');
+    if (form) {
+        document.querySelectorAll('[data-preset]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const preset = presets[button.dataset.preset];
+                if (!preset) return;
+
+                form.querySelector('[name="name"]').value = preset.name;
+                form.querySelector('[name="surface"]').value = preset.surface;
+                form.querySelector('[name="capacity"]').value = preset.capacity;
+                form.querySelector('[name="price"]').value = preset.price;
+                form.querySelector('[name="sport_type"]').value = preset.sport_type;
+                form.querySelector('[name="address"]').value = preset.address;
+                form.querySelector('[name="city"]').value = preset.city;
+            });
+        });
+    }
+</script>
+</body>
+</html>
